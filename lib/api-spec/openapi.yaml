@@ -1,0 +1,702 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 1.0.0
+  description: Project Faridabad public and administration API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+  - name: contact
+  - name: families
+  - name: catalogs
+  - name: admin
+paths:
+  /contact:
+    post:
+      operationId: submitContact
+      tags: [contact]
+      summary: Submits a contact message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactInput"
+      responses:
+        "201":
+          description: Message submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /families:
+    get:
+      operationId: listPublicFamilies
+      tags: [families]
+      summary: Lists approved public family records
+      parameters:
+        - $ref: "#/components/parameters/Search"
+      responses:
+        "200":
+          description: Approved family records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Family"
+    post:
+      operationId: createFamily
+      tags: [families]
+      summary: Submits a family for review
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FamilyInput"
+      responses:
+        "201":
+          description: Family submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Family"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+  /families/{id}:
+    get:
+      operationId: getPublicFamily
+      tags: [families]
+      summary: Gets one approved public family record
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: Family record
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Family"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /catalogs/gotras:
+    get:
+      operationId: listPublicGotras
+      tags: [catalogs]
+      summary: Lists active gotra records
+      responses:
+        "200":
+          description: Gotra records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Gotra"
+  /catalogs/tehsils:
+    get:
+      operationId: listPublicTehsils
+      tags: [catalogs]
+      summary: Lists active tehsil records
+      responses:
+        "200":
+          description: Tehsil records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Tehsil"
+  /admin/overview:
+    get:
+      operationId: getAdminOverview
+      tags: [admin]
+      summary: Returns administration dashboard counts
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Overview"
+  /admin/families:
+    get:
+      operationId: listAdminFamilies
+      tags: [admin]
+      summary: Lists family records for review
+      parameters:
+        - $ref: "#/components/parameters/Search"
+        - $ref: "#/components/parameters/Status"
+      responses:
+        "200":
+          description: Family records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Family"
+  /admin/families/{id}:
+    get:
+      operationId: getAdminFamily
+      tags: [admin]
+      summary: Gets a family record for review
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: Family record
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Family"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    patch:
+      operationId: updateAdminFamily
+      tags: [admin]
+      summary: Updates a family review record
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FamilyUpdate"
+      responses:
+        "200":
+          description: Updated family
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Family"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /admin/catalogs/gotras:
+    get:
+      operationId: listAdminGotras
+      tags: [admin]
+      summary: Lists gotra master records
+      responses:
+        "200":
+          description: Gotra records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Gotra"
+    post:
+      operationId: createGotra
+      tags: [admin]
+      summary: Creates a gotra master record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GotraInput"
+      responses:
+        "201":
+          description: Created gotra
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Gotra"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+  /admin/catalogs/gotras/{id}:
+    patch:
+      operationId: updateGotra
+      tags: [admin]
+      summary: Updates a gotra master record
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GotraInput"
+      responses:
+        "200":
+          description: Updated gotra
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Gotra"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      operationId: deleteGotra
+      tags: [admin]
+      summary: Archives a gotra master record
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "204":
+          description: Archived
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /admin/catalogs/tehsils:
+    get:
+      operationId: listAdminTehsils
+      tags: [admin]
+      summary: Lists tehsil master records
+      responses:
+        "200":
+          description: Tehsil records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Tehsil"
+    post:
+      operationId: createTehsil
+      tags: [admin]
+      summary: Creates a tehsil master record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TehsilInput"
+      responses:
+        "201":
+          description: Created tehsil
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tehsil"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+  /admin/catalogs/tehsils/{id}:
+    patch:
+      operationId: updateTehsil
+      tags: [admin]
+      summary: Updates a tehsil master record
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TehsilInput"
+      responses:
+        "200":
+          description: Updated tehsil
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tehsil"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      operationId: deleteTehsil
+      tags: [admin]
+      summary: Archives a tehsil master record
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "204":
+          description: Archived
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /admin/catalogs/dynamic-fields:
+    get:
+      operationId: listAdminDynamicFields
+      tags: [admin]
+      summary: Lists dynamic fields
+      responses:
+        "200":
+          description: Dynamic fields
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DynamicField"
+    post:
+      operationId: createDynamicField
+      tags: [admin]
+      summary: Creates a dynamic field
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DynamicFieldInput"
+      responses:
+        "201":
+          description: Created field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DynamicField"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+  /admin/catalogs/dynamic-fields/{id}:
+    patch:
+      operationId: updateDynamicField
+      tags: [admin]
+      summary: Updates a dynamic field
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DynamicFieldInput"
+      responses:
+        "200":
+          description: Updated field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DynamicField"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      operationId: deleteDynamicField
+      tags: [admin]
+      summary: Archives a dynamic field
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "204":
+          description: Archived
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /admin/reports/summary:
+    get:
+      operationId: getReportSummary
+      tags: [admin]
+      summary: Returns privacy-safe approved-record aggregates
+      responses:
+        "200":
+          description: Report summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportSummary"
+  /admin/users:
+    get:
+      operationId: listAdminUsers
+      tags: [admin]
+      summary: Lists Clerk workspace users
+      responses:
+        "200":
+          description: Workspace users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AdminUser"
+  /admin/audit-logs:
+    get:
+      operationId: listAuditLogs
+      tags: [admin]
+      summary: Lists administrative audit events
+      responses:
+        "200":
+          description: Audit events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AuditLog"
+components:
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+    Search:
+      name: q
+      in: query
+      required: false
+      schema:
+        type: string
+    Status:
+      name: status
+      in: query
+      required: false
+      schema:
+        type: string
+        enum: [Pending review, Approved, Rejected, Archived]
+  responses:
+    BadRequest:
+      description: Invalid input
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    ContactInput:
+      type: object
+      required: [name, email, message]
+      properties:
+        name: { type: string, minLength: 2, maxLength: 100 }
+        email: { type: string, format: email, maxLength: 254 }
+        message: { type: string, minLength: 10, maxLength: 3000 }
+    ContactResponse:
+      type: object
+      required: [id, received]
+      properties:
+        id: { type: integer }
+        received: { type: boolean }
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+    HealthStatus:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+    Member:
+      type: object
+      required: [id, familyId, name, gender, age, relationship, occupation, employment, qualification, marriedStatus]
+      properties:
+        id: { type: integer }
+        familyId: { type: integer }
+        name: { type: string }
+        gender: { type: string }
+        age: { type: integer, minimum: 0 }
+        relationship: { type: string }
+        occupation: { type: string }
+        employment: { type: string }
+        qualification: { type: string }
+        marriedStatus: { type: string }
+    MemberInput:
+      type: object
+      required: [name, gender, age, relationship, occupation, employment, qualification, marriedStatus]
+      properties:
+        name: { type: string, minLength: 1 }
+        gender: { type: string }
+        age: { type: integer, minimum: 0 }
+        relationship: { type: string }
+        occupation: { type: string }
+        employment: { type: string }
+        qualification: { type: string }
+        marriedStatus: { type: string }
+    Family:
+      type: object
+      required: [id, code, head, location, pincode, gotra, status, notes, consent, createdAt, updatedAt, members]
+      properties:
+        id: { type: integer }
+        code: { type: string }
+        head: { type: string }
+        location: { type: string }
+        pincode: { type: string }
+        gotra: { type: ["string", "null"] }
+        status:
+          type: string
+          enum: [Pending review, Approved, Rejected, Archived]
+        notes: { type: string }
+        consent: { type: boolean }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        members:
+          type: array
+          items:
+            $ref: "#/components/schemas/Member"
+    FamilyInput:
+      type: object
+      required: [head, location, pincode, consent, members]
+      properties:
+        head: { type: string, minLength: 1 }
+        location: { type: string, minLength: 1 }
+        pincode: { type: string, pattern: "^[0-9]{6}$" }
+        gotra: { type: ["string", "null"] }
+        consent: { type: boolean }
+        members:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/MemberInput"
+    FamilyUpdate:
+      type: object
+      properties:
+        head: { type: string, minLength: 1 }
+        location: { type: string, minLength: 1 }
+        pincode: { type: string, pattern: "^[0-9]{6}$" }
+        gotra: { type: ["string", "null"] }
+        status:
+          type: string
+          enum: [Pending review, Approved, Rejected, Archived]
+        notes: { type: string }
+        members:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/MemberInput"
+    Gotra:
+      type: object
+      required: [id, name, description, rishi, lineage, dwaracharya, active, createdAt, updatedAt]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        description: { type: string }
+        rishi: { type: string }
+        lineage: { type: string }
+        dwaracharya: { type: string }
+        active: { type: boolean }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    GotraInput:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string, minLength: 1 }
+        description: { type: string }
+        rishi: { type: string }
+        lineage: { type: string }
+        dwaracharya: { type: string }
+        active: { type: boolean }
+    Tehsil:
+      type: object
+      required: [id, name, abbreviation, district, state, active, createdAt, updatedAt]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        abbreviation: { type: string }
+        district: { type: string }
+        state: { type: string }
+        active: { type: boolean }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    TehsilInput:
+      type: object
+      required: [name, abbreviation, district, state]
+      properties:
+        name: { type: string, minLength: 1 }
+        abbreviation: { type: string, minLength: 1, maxLength: 8 }
+        district: { type: string, minLength: 1 }
+        state: { type: string, minLength: 1 }
+        active: { type: boolean }
+    DynamicField:
+      type: object
+      required: [id, name, type, required, public, admin, directory, sortOrder, active, createdAt, updatedAt]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        type: { type: string, enum: [Text, Select, Multi-select, Number] }
+        required: { type: boolean }
+        public: { type: boolean }
+        admin: { type: boolean }
+        directory: { type: boolean }
+        sortOrder: { type: integer }
+        active: { type: boolean }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    DynamicFieldInput:
+      type: object
+      required: [name, type]
+      properties:
+        name: { type: string, minLength: 1 }
+        type: { type: string, enum: [Text, Select, Multi-select, Number] }
+        required: { type: boolean }
+        public: { type: boolean }
+        admin: { type: boolean }
+        directory: { type: boolean }
+        sortOrder: { type: integer, minimum: 0 }
+        active: { type: boolean }
+    Overview:
+      type: object
+      required: [families, pending, people, references]
+      properties:
+        families: { type: integer }
+        pending: { type: integer }
+        people: { type: integer }
+        references: { type: integer }
+    ReportSummary:
+      type: object
+      required: [families, people, locations, gotras, employment, qualification, marriedStatus]
+      properties:
+        families: { type: integer }
+        people: { type: integer }
+        locations: { type: integer }
+        gotras:
+          type: array
+          items:
+            $ref: "#/components/schemas/CountItem"
+        employment:
+          type: array
+          items:
+            $ref: "#/components/schemas/CountItem"
+        qualification:
+          type: array
+          items:
+            $ref: "#/components/schemas/CountItem"
+        marriedStatus:
+          type: array
+          items:
+            $ref: "#/components/schemas/CountItem"
+    CountItem:
+      type: object
+      required: [label, count]
+      properties:
+        label: { type: string }
+        count: { type: integer }
+    AdminUser:
+      type: object
+      required: [id, name, email, role, status, login]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        email: { type: string }
+        role: { type: string }
+        status: { type: string }
+        login: { type: string }
+    AuditLog:
+      type: object
+      required: [id, actorId, actorEmail, action, entity, entityId, metadata, createdAt]
+      properties:
+        id: { type: integer }
+        actorId: { type: string }
+        actorEmail: { type: string }
+        action: { type: string }
+        entity: { type: string }
+        entityId: { type: ["string", "null"] }
+        metadata:
+          type: object
+          additionalProperties: true
+        createdAt: { type: string, format: date-time }

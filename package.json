@@ -1,0 +1,22 @@
+{
+  "name": "workspace",
+  "version": "0.0.0",
+  "license": "MIT",
+  "packageManager": "pnpm@10.18.3",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "preinstall": "node ./scripts/check-package-manager.mjs",
+    "build": "pnpm run typecheck && pnpm -r --if-present run build",
+    "netlify:build": "pnpm run typecheck && pnpm --filter @workspace/project-faridabad run build && node ./scripts/netlify-build.mjs",
+    "test": "pnpm --filter @workspace/project-faridabad run build && pnpm -r --if-present run test",
+    "typecheck:libs": "tsc --build",
+    "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck"
+  },
+  "private": true,
+  "devDependencies": {
+    "prettier": "^3.9.6",
+    "typescript": "~5.9.3"
+  }
+}

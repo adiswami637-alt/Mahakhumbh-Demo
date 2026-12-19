@@ -1,0 +1,10 @@
+.git
+.local
+node_modules
+**/node_modules
+.env.*
+**/.env
+**/.env.*
+**/dist
+backups
+.env

@@ -1,0 +1,6 @@
+<svg width="160" height="48" viewBox="0 0 160 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="40" rx="12" fill="#1D3D3E"/>
+  <path d="M12 27V13h8.5c4.3 0 7 2.3 7 6.2 0 3.8-2.7 6.3-7 6.3H17v1.5h-5Zm5-5.6h3.1c1.5 0 2.5-.8 2.5-2.2 0-1.5-1-2.2-2.5-2.2H17v4.4Z" fill="#FFFDF9"/>
+  <text x="52" y="20" fill="#1D3D3E" font-family="Arial, sans-serif" font-size="13" font-weight="700">Project Faridabad</text>
+  <text x="52" y="34" fill="#536D6D" font-family="Arial, sans-serif" font-size="8" letter-spacing="1.4">COMMUNITY INTELLIGENCE</text>
+</svg>

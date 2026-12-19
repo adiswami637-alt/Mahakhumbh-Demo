@@ -1,0 +1,21 @@
+[build]
+  command = "pnpm run netlify:build"
+  publish = "artifacts/project-faridabad/dist/public"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[functions]
+  directory = "artifacts/api-server/netlify/functions"
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
